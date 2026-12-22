@@ -1,0 +1,1359 @@
+# MASTER BUILD PROMPT — QUEUE THEORY
+## Build a Hackathon-Winning, Production-Quality Isometric 2.5D Browser Game
+
+You are acting as a senior game developer, creative director, game designer, frontend architect, simulation engineer, UI/UX designer, and QA engineer.
+
+Your task is to DESIGN, DEVELOP, TEST, POLISH, and DELIVER a complete, playable, visually exceptional browser game named:
+
+# QUEUE THEORY
+### THE LAST IN LINE.
+**Tagline:** Every second counts. Every decision matters.
+
+Do not create a conventional website, a dashboard pretending to be a game, a collection of static screens, or a simple quiz.
+
+Build an actual interactive game with a living game environment, animated characters, dynamic queues, meaningful decisions, consequences, sound effects, a scoring system, and replayable levels.
+
+The final result must be suitable for a competitive hackathon presentation.
+
+---
+
+# 1. PROJECT VISION AND CORE PROBLEM
+
+## 1.1 The real-world problem
+
+People waste substantial amounts of time waiting in queues at everyday places such as:
+
+- College administrative offices.
+- Banks.
+- Supermarkets.
+- Hospitals.
+- Government service centres.
+- Ticket counters.
+
+A queue that appears shorter is not necessarily faster.
+
+A counter with fewer people might have slower service. Another queue might suddenly move faster. Someone might take significantly longer than expected. A counter may temporarily stop operating.
+
+People often make decisions based on appearances rather than actual service speed, estimated waiting time, and uncertainty.
+
+This causes wasted time, frustration, inefficient queue switching, and missed deadlines.
+
+## 1.2 Our solution through gameplay
+
+Create an interactive simulation where players experience these problems and learn to make better queue-selection decisions.
+
+Players must:
+
+1. Observe multiple queues.
+2. Evaluate their lengths.
+3. Understand service speeds.
+4. Estimate waiting times.
+5. Select the most suitable queue.
+6. React to unexpected situations.
+7. Decide whether switching queues is worthwhile.
+8. Complete their assigned task before time runs out.
+
+The game must demonstrate that efficient queue management is not simply about choosing the shortest line.
+
+**The central gameplay philosophy:**
+
+Reward intelligent decisions, not random luck or mindless clicking.
+
+---
+
+# 2. GAME IDENTITY
+
+Game name: QUEUE THEORY
+
+Subtitle: THE LAST IN LINE.
+
+Genre:
+- Isometric simulation.
+- Strategy.
+- Time management.
+- Casual decision-making.
+
+Perspective: Isometric 2.5D.
+
+Platform: Desktop-first web browser, responsive enough for tablets and mobile.
+
+Orientation: Landscape preferred for gameplay.
+
+Target experience: A polished indie simulation game, not a conventional educational application.
+
+Audience:
+- Hackathon judges.
+- College students.
+- General players.
+- People familiar with everyday queues.
+
+The first game environment must be an Indian college administrative office.
+
+Do not attempt to build five unrelated environments immediately. Make the first environment excellent and build a reusable architecture that supports future locations.
+
+---
+
+# 3. COMPLETE TECHNOLOGY STACK
+
+Use the following technologies.
+
+## Frontend architecture
+
+- React 19.
+- TypeScript with strict mode.
+- Vite.
+- Tailwind CSS.
+- Framer Motion.
+- Lucide React.
+
+## Game engine
+
+- Phaser 3.
+- Phaser Arcade Physics where necessary.
+- Phaser Tweens for movement and animations.
+- Custom isometric coordinate projection.
+- Phaser WebGL renderer with Canvas fallback.
+
+## State management
+
+- Zustand for global game and application state.
+- Separate simulation engine modules for queue calculations.
+- React state only for local interface interactions.
+
+## Audio
+
+- Howler.js.
+- Custom sound-effect configuration.
+- Independent music and sound-effect volume controls.
+
+## Persistence
+
+- Browser LocalStorage.
+- Save settings, best scores, unlocked levels and game preferences.
+
+Do not require a backend, database, authentication system, or paid service for the MVP.
+
+## Deployment
+
+- Vercel.
+- GitHub repository.
+- Production build through Vite.
+
+Use stable package versions compatible with the installed Node.js version. Do not install unnecessary dependencies.
+
+---
+
+# 4. VISUAL ART DIRECTION
+
+This is one of the most important requirements.
+
+The game must look like an independently developed premium indie game.
+
+Avoid:
+- Generic SaaS dashboard aesthetics.
+- Generic AI-generated website aesthetics.
+- Excessive gradients.
+- Neon colours.
+- Overly rounded cards everywhere.
+- Default Bootstrap components.
+- Generic emoji characters.
+- Flat white screens.
+- Excessive glassmorphism.
+- Inconsistent illustration styles.
+- Oversized unnecessary text.
+
+## 4.1 Visual concept
+
+Create a carefully designed isometric college administrative office.
+
+The environment should contain:
+
+- A detailed tiled floor.
+- Three or four service counters.
+- Queue barriers.
+- Clearly distinguishable service desks.
+- Waiting chairs.
+- Indoor plants.
+- Wall clocks.
+- Notice boards.
+- College signage.
+- Office doors.
+- Ceiling lights.
+- Water dispenser.
+- Registration desks.
+- Paperwork and document props.
+- Character sprites representing waiting visitors.
+
+The environment should feel lived-in.
+
+Characters must have distinguishable clothing, hairstyles, colours, and silhouettes.
+
+Use a coherent stylized 2.5D low-poly or illustrated isometric visual language.
+
+Use custom-created SVG illustrations, original vector assets, or appropriately licensed sprites.
+
+Never use random unrelated stock photos as the actual game environment.
+
+## 4.2 Colour palette
+
+Use the following design tokens:
+
+MIDNIGHT: #171C24
+
+DEEP SLATE: #242C36
+
+WARM PAPER: #F1EEE5
+
+MUTED GREY: #8C929B
+
+SIGNAL LIME: #C8E66B
+
+WARNING AMBER: #E8A84A
+
+ALERT CORAL: #DF725D
+
+COOL BLUE: #779EBB
+
+Use midnight and warm paper as the foundation.
+
+Use signal lime sparingly for active selections and positive feedback.
+
+Use amber and coral only for meaningful warnings and failures.
+
+Maintain strong contrast and accessible text sizes.
+
+## 4.3 Typography
+
+Use Google Fonts:
+
+PRIMARY DISPLAY:
+Space Grotesk — Bold and Semibold.
+
+GAME STATISTICS:
+IBM Plex Mono — Medium and Bold.
+
+BODY:
+Manrope — Regular and Medium.
+
+Use:
+- Space Grotesk for headings and game titles.
+- IBM Plex Mono for countdowns, counters, waiting-time statistics and scores.
+- Manrope for descriptions, dialogue and instructions.
+
+Never use Arial, default browser fonts, or random font combinations.
+
+## 4.4 Logo and branding
+
+Create an original QUEUE THEORY wordmark.
+
+The logo should combine:
+- Strong geometric typography.
+- A subtle visual representation of people standing in a line.
+- A distinctive double-line or sequential motif.
+
+The branding should remain recognizable even without the full title.
+
+---
+
+# 5. APPLICATION STRUCTURE
+
+Create the following screens.
+
+1. Loading screen.
+2. Main menu.
+3. How-to-play screen.
+4. Level selection.
+5. Gameplay screen.
+6. Pause screen.
+7. Level completion screen.
+8. Level failure screen.
+9. Decision replay and analytics screen.
+10. Settings screen.
+11. Credits screen.
+
+Every screen must be functional.
+
+Avoid placeholder buttons.
+
+Every clickable element must have a real action.
+
+## 5.1 Loading screen
+
+Create a custom branded loading experience.
+
+Display:
+
+QUEUE THEORY
+
+THE LAST IN LINE.
+
+Include:
+- Minimal animated queue motif.
+- Progress indicator.
+- Loading status.
+- Smooth transition to the main menu.
+
+Do not artificially delay loading.
+
+## 5.2 Main menu
+
+The main menu should feel like the opening screen of a real indie game.
+
+Layout:
+
+LEFT:
+- QUEUE THEORY logo.
+- Subtitle.
+- Short description.
+- PLAY.
+- HOW TO PLAY.
+- SETTINGS.
+- CREDITS.
+
+RIGHT:
+- Animated isometric preview of the college office.
+- Characters moving slowly.
+- Visible service counters.
+- Subtle ambient movement.
+
+Bottom:
+- Version.
+- Sound indicator.
+- Copyright/project attribution.
+
+The PLAY button must open level selection or start the first unlocked level.
+
+## 5.3 How-to-play
+
+Explain the game through short interactive tutorials.
+
+Teach:
+- Understanding queue lengths.
+- Understanding service speeds.
+- Reading estimated waiting times.
+- Selecting a counter.
+- Switching queues.
+- Completing tasks.
+- Managing the countdown.
+
+Use animated examples instead of long text paragraphs.
+
+---
+
+# 6. THE ACTUAL GAMEPLAY
+
+The game must be genuinely playable.
+
+## 6.1 Main scenario
+
+The player is visiting a busy college administrative office.
+
+They have an important document submission deadline.
+
+They need to complete administrative work while managing a limited amount of time.
+
+The first level should introduce the player to three different counters.
+
+Each counter processes the same type of eligible request but has a different service speed and queue length.
+
+The player must select the best counter and complete the task.
+
+As the player progresses, additional tasks and more complex queue situations are introduced.
+
+## 6.2 Initial game parameters
+
+Use these as initial balancing values, not permanent hardcoded assumptions:
+
+- Total game time: 20 simulated minutes.
+- Starting patience: 100.
+- Three active service counters.
+- Three to six NPCs per counter depending on difficulty.
+- Different service durations per counter.
+- A defined deadline for each level.
+- Limited time for switching queues.
+- Dynamic NPC arrival and service behaviour.
+
+The game must display the simulation clock clearly.
+
+Make game time adjustable independently of real-world time.
+
+For example, one simulated minute can equal a configurable number of real seconds.
+
+Make the simulation speed consistent and deterministic within a run.
+
+## 6.3 Counter design
+
+COUNTER A:
+Document Verification.
+
+- Moderate queue.
+- Medium service speed.
+- Consistent service behaviour.
+
+COUNTER B:
+General Administration.
+
+- Longer queue.
+- Faster service speed.
+- Occasional slower transactions.
+
+COUNTER C:
+Fee and Receipt Services.
+
+- Shorter queue.
+- Slower average service speed.
+- More variable service duration.
+
+Players must evaluate the situation rather than automatically select the shortest queue.
+
+Provide grounded, visible information about each counter.
+
+## 6.4 Queue mechanics
+
+Implement actual queue simulation.
+
+Each queue must contain:
+- NPC positions.
+- Queue order.
+- Current customer.
+- Estimated service duration.
+- Waiting customers.
+- Service progress.
+- Queue movement.
+
+NPCs must move forward when the person ahead completes their service.
+
+Never allow characters to overlap unnaturally.
+
+Implement queue positions using a coordinate-based formation system.
+
+Characters should move smoothly between positions using Phaser tweens.
+
+Do not teleport customers between positions.
+
+## 6.5 NPC behaviour
+
+Create a reusable NPC system.
+
+Each NPC should have:
+
+- Unique ID.
+- Character appearance.
+- Queue assignment.
+- Service duration.
+- Current state.
+- Patience level where relevant.
+- Movement state.
+
+Possible states:
+
+- ENTERING.
+- WALKING.
+- WAITING.
+- APPROACHING_COUNTER.
+- BEING_SERVED.
+- COMPLETED.
+- LEAVING.
+
+NPCs should:
+- Enter the office.
+- Select or receive a queue.
+- Wait in an orderly line.
+- Move forward when positions become available.
+- Interact with the service counter.
+- Leave after completing service.
+
+NPCs must not move randomly without purpose.
+
+Use deterministic seeds for reproducible simulation testing.
+
+---
+
+# 7. CORE GAME MECHANICS
+
+## 7.1 Queue length
+
+Show the actual number of people waiting at each counter.
+
+Example:
+
+COUNTER A — 4 WAITING.
+
+COUNTER B — 2 WAITING.
+
+COUNTER C — 3 WAITING.
+
+The player must not assume that the shortest queue is automatically the fastest.
+
+## 7.2 Service speed
+
+Every counter has a service duration distribution.
+
+For example:
+
+Counter A:
+Average service duration: 45 seconds.
+
+Counter B:
+Average service duration: 25 seconds.
+
+Counter C:
+Average service duration: 65 seconds.
+
+These are simulation values and should be configurable.
+
+Display meaningful service information through the interface.
+
+## 7.3 Estimated waiting time
+
+Implement a real waiting-time estimation function.
+
+Consider:
+- Customers ahead.
+- Remaining service time of the current customer.
+- Average service duration of upcoming customers.
+- Counter availability.
+- Current simulation conditions.
+
+Use:
+
+Estimated wait = remaining current service time + expected service time of customers ahead.
+
+If the player is joining a queue, include all customers currently ahead of them.
+
+Display estimates in an understandable format.
+
+Never display random numbers as estimated waiting times.
+
+Recalculate estimates when queue conditions change.
+
+Clearly label estimates as estimates, not guaranteed results.
+
+## 7.4 Queue switching
+
+The player must be able to abandon their current queue and select another.
+
+However, switching must have consequences.
+
+When the player switches:
+- Their original position is lost.
+- The player moves to the new queue's end.
+- Travel and switching time is consumed.
+- Their decision is recorded for the final analysis.
+
+Implement a realistic switching penalty.
+
+Never let the player exploit switching to instantly move to the front of another queue.
+
+## 7.5 Patience meter
+
+Create a patience meter.
+
+It represents the player's frustration from prolonged waiting.
+
+Patience decreases gradually during long waiting periods.
+
+It may decrease faster during unexpected delays.
+
+Low patience should affect the player experience through:
+- Character idle animations.
+- Subtle visual feedback.
+- Sound cues.
+- Increased urgency.
+
+Do not make patience an arbitrary punishment.
+
+Use it as a secondary challenge metric.
+
+## 7.6 Unexpected events
+
+Create a controlled random event system.
+
+Possible events:
+
+1. A counter temporarily stops operating.
+2. A customer takes longer than expected.
+3. A new group of customers arrives.
+4. A counter opens and reduces congestion.
+5. A service interruption occurs.
+6. An NPC requires additional documentation.
+
+Every event must:
+- Have a defined trigger.
+- Have a defined duration or effect.
+- Be visible to the player.
+- Affect the simulation correctly.
+- Be recorded for decision replay.
+
+Do not introduce unfair events without warning.
+
+Events should be seeded so a run can be reproduced.
+
+## 7.7 Player movement
+
+The player must have an actual character in the environment.
+
+Allow:
+- Clicking a counter to navigate towards it.
+- Selecting an available queue.
+- Smooth character movement.
+- Entering the end of a queue.
+- Leaving a queue.
+- Moving to another counter.
+
+The player must not be able to occupy an NPC's position.
+
+Implement collision or coordinate-based movement constraints.
+
+For the MVP, click-to-move is sufficient.
+
+Keyboard movement can be an optional enhancement.
+
+---
+
+# 8. THE MAIN GAMEPLAY INTERFACE
+
+This is the most important screen.
+
+Create a professional HUD that complements rather than obstructs the isometric game world.
+
+## Top HUD
+
+Display:
+
+- Remaining time.
+- Current level.
+- Completed tasks.
+- Total score.
+- Pause button.
+
+The timer should use IBM Plex Mono with tabular numerals.
+
+Example:
+
+19:42
+
+## Left-side objective panel
+
+Show the player's current objectives.
+
+Example:
+
+TODAY'S TASKS
+
+[ ] Submit verification form.
+
+[ ] Complete fee payment.
+
+[ ] Collect receipt.
+
+Show progress and completion status.
+
+Do not cover the character or queues.
+
+## Right-side counter information
+
+When a counter is selected, show:
+
+- Counter name.
+- People waiting.
+- Current service status.
+- Average service speed.
+- Estimated waiting time.
+- Queue condition.
+- JOIN QUEUE button.
+
+When another counter is selected, update this panel.
+
+## Bottom information
+
+Display:
+- Current player status.
+- Patience.
+- Current queue position.
+- Contextual interaction hints.
+
+Use minimal UI.
+
+The environment must remain the primary visual focus.
+
+---
+
+# 9. GAME PROGRESSION AND LEVELS
+
+Implement three fully functional levels for the first submission.
+
+Do not create five empty levels.
+
+## LEVEL 01 — FIRST COME, FIRST SERVED
+
+Difficulty: Easy.
+
+Environment: College administrative office.
+
+Purpose: Teach the player basic queue selection.
+
+Features:
+- Three counters.
+- Simple queues.
+- Predictable service speeds.
+- No complex interruptions.
+
+Objective:
+Complete the assigned task before the deadline.
+
+Introduce the player to:
+- Queue length.
+- Service duration.
+- Estimated waiting time.
+
+## LEVEL 02 — THE WRONG LINE
+
+Difficulty: Medium.
+
+Introduce:
+- Faster and slower counters.
+- Different service duration distributions.
+- More NPCs.
+- Queue switching.
+- Additional tasks.
+
+The shortest queue should not necessarily be the best choice.
+
+Objective:
+Complete all assigned tasks while minimizing waiting time.
+
+## LEVEL 03 — PEAK HOURS
+
+Difficulty: Hard.
+
+Introduce:
+- More customers.
+- Changing arrival rates.
+- Counter interruptions.
+- Unexpected service delays.
+- Dynamic queues.
+- Greater time pressure.
+
+Objective:
+Complete the assigned tasks while managing unpredictable conditions.
+
+Every level must have:
+- A unique scenario.
+- A clear objective.
+- Defined starting conditions.
+- A completion condition.
+- A failure condition.
+- A scoring system.
+
+---
+
+# 10. SCORING AND PERFORMANCE SYSTEM
+
+Create a transparent scoring model.
+
+The score should reward:
+
+- Completing assigned tasks.
+- Efficient use of time.
+- Good counter selection.
+- Minimizing unnecessary queue switches.
+- Managing unexpected events.
+- Maintaining reasonable patience.
+
+Penalize:
+- Missing the deadline.
+- Unnecessary queue switching.
+- Excessive waiting.
+- Abandoning tasks.
+
+Do not make the score arbitrary.
+
+Keep the scoring function separate from rendering and UI.
+
+Use configurable weights.
+
+Display the final result with:
+
+- Total score.
+- Tasks completed.
+- Total waiting time.
+- Number of queue switches.
+- Time remaining.
+- Best decision.
+- Most expensive mistake.
+
+Provide a three-star rating system based on clearly defined thresholds.
+
+---
+
+# 11. SIGNATURE FEATURE: DECISION REPLAY
+
+This is the feature that should distinguish QUEUE THEORY from a generic queue simulator.
+
+After each level, provide a detailed decision analysis.
+
+Display:
+
+1. Initial queue conditions.
+2. The counter selected by the player.
+3. The player's waiting duration.
+4. Every queue-switch decision.
+5. Unexpected events.
+6. Total time spent waiting.
+7. Total service time.
+8. Time lost due to switching.
+9. Final outcome.
+
+## Best-decision analysis
+
+Compare the player's choices with a calculated alternative strategy.
+
+Example:
+
+YOU CHOSE:
+Counter A.
+
+ACTUAL WAIT:
+4 minutes.
+
+ALTERNATIVE:
+Counter B.
+
+ESTIMATED WAIT:
+2 minutes.
+
+POTENTIAL TIME SAVED:
+2 minutes.
+
+Explain why the alternative may have been better using the information available at that decision point.
+
+Do not use future information the player could not have known.
+
+This is extremely important: the game must not judge past decisions using information that only became available later.
+
+Implement a decision log containing timestamps, queue states and player actions.
+
+The replay must be grounded in recorded simulation data.
+
+Show a visual timeline of:
+- Player actions.
+- Queue changes.
+- Counter interruptions.
+- Completed services.
+
+End with a useful takeaway:
+
+"Choosing a queue based on estimated service time rather than queue length could have saved you 2 minutes."
+
+Only display numerical conclusions supported by the simulation.
+
+---
+
+# 12. SOUND AND GAME FEEDBACK
+
+Use subtle, professional audio.
+
+Include:
+
+- Background office ambience.
+- Quiet indoor crowd ambience.
+- Footsteps.
+- Queue joining sound.
+- Button interaction sound.
+- Service completion sound.
+- Warning sound.
+- Level completion sound.
+- Level failure sound.
+
+Use original or appropriately licensed audio assets.
+
+Do not use copyrighted music without permission.
+
+Provide:
+- Music volume.
+- Sound-effect volume.
+- Mute controls.
+
+The game must also work when audio is disabled.
+
+---
+
+# 13. ANIMATION REQUIREMENTS
+
+The game must feel alive.
+
+Implement:
+
+- Idle character animations.
+- Walking animations.
+- Queue movement.
+- Counter interaction.
+- NPC arrival and departure.
+- Subtle environmental movement.
+- Button hover feedback.
+- Timer urgency feedback.
+- Completion transitions.
+
+Use easing curves for smooth movement.
+
+Avoid excessive animations that distract from gameplay.
+
+Keep animations performant.
+
+Do not simulate a living environment using only random character movement.
+
+Every animation must reflect a meaningful game state.
+
+---
+
+# 14. ACCESSIBILITY AND RESPONSIVENESS
+
+Desktop must be the primary experience.
+
+Support:
+- Modern Chrome.
+- Firefox.
+- Edge.
+- Safari where practical.
+
+For smaller screens:
+- Scale the game world.
+- Reorganize the HUD.
+- Prevent UI overlap.
+- Maintain readable text.
+- Preserve touch interaction.
+
+Include:
+- Keyboard navigation for menus.
+- Visible focus states.
+- Reduced-motion support.
+- Adjustable audio.
+- Colour contrast.
+- Text alternatives for important visual statuses.
+
+Do not compromise the main desktop experience to force a mobile-first layout.
+
+---
+
+# 15. CODE ARCHITECTURE
+
+Organize the code cleanly.
+
+Suggested structure:
+
+src/
+  app/
+    App.tsx
+    router.tsx
+
+  components/
+    common/
+    navigation/
+    overlays/
+
+  game/
+    GameCanvas.tsx
+    config/
+    scenes/
+      BootScene.ts
+      PreloadScene.ts
+      MainMenuScene.ts
+      OfficeScene.ts
+      ResultScene.ts
+
+    entities/
+      Player.ts
+      NPC.ts
+      ServiceCounter.ts
+      QueueManager.ts
+
+    simulation/
+      QueueSimulation.ts
+      WaitingTimeEstimator.ts
+      ServiceEngine.ts
+      EventManager.ts
+      DecisionLogger.ts
+      ScoreCalculator.ts
+
+    systems/
+      MovementSystem.ts
+      CollisionSystem.ts
+      AudioSystem.ts
+      SaveSystem.ts
+
+    data/
+      levels.ts
+      counters.ts
+      characters.ts
+      events.ts
+
+  store/
+    gameStore.ts
+    settingsStore.ts
+
+  pages/
+    HomePage.tsx
+    HowToPlayPage.tsx
+    LevelSelectPage.tsx
+    GamePage.tsx
+    ResultsPage.tsx
+    SettingsPage.tsx
+
+  styles/
+    globals.css
+    tokens.css
+
+  utils/
+    calculations.ts
+    formatting.ts
+
+public/
+  assets/
+    sprites/
+    backgrounds/
+    environment/
+    audio/
+    fonts/
+
+Do not put the entire game in App.tsx.
+
+Keep simulation logic independent from React and Phaser rendering.
+
+Use TypeScript interfaces for:
+- Player.
+- NPC.
+- Queue.
+- Counter.
+- Level.
+- Simulation event.
+- Decision record.
+- Score.
+- Settings.
+
+Avoid excessive use of `any`.
+
+Use reusable components and systems.
+
+---
+
+# 16. GAME SIMULATION ENGINE
+
+Implement a reliable simulation engine.
+
+The engine should support:
+
+- Starting and stopping simulation.
+- Pause and resume.
+- Simulation speed control.
+- NPC arrival.
+- Queue joining.
+- Queue abandonment.
+- Service initiation.
+- Service completion.
+- Queue advancement.
+- Event scheduling.
+- Time calculations.
+- Decision recording.
+
+Separate simulated time from browser frame time.
+
+Use delta-time-based updates.
+
+Avoid relying on arbitrary setTimeout calls for core gameplay logic.
+
+Ensure paused games do not continue advancing their simulation.
+
+Ensure the same seed and actions can reproduce the same run.
+
+## Queue estimation function
+
+Implement a pure function that accepts:
+
+- Current service remaining time.
+- Number of customers ahead.
+- Expected service duration for those customers.
+- Counter availability.
+- Relevant service interruptions.
+
+Return:
+- Expected waiting time.
+- Estimated completion time.
+- Confidence or uncertainty label.
+
+Use the same estimation model consistently across the interface and replay.
+
+Do not display contradictory estimates.
+
+## Simulation correctness
+
+Ensure:
+
+- A customer cannot be served by two counters.
+- A customer cannot occupy two queue positions.
+- A queue cannot advance twice for the same completed service.
+- Completed NPCs leave their queue.
+- Switching queues removes the player from their original queue.
+- Pausing freezes every relevant simulation component.
+- Restarting a level resets the complete game state.
+
+---
+
+# 17. PERFORMANCE AND QUALITY
+
+Target:
+
+- Smooth gameplay on ordinary modern laptops.
+- Stable 60 FPS where hardware permits.
+- Minimal unnecessary rendering.
+- Efficient character management.
+- No memory leaks.
+- No repeated event listener registration.
+- No excessive React re-renders.
+- No console errors.
+- No broken asset paths.
+
+Use object pooling if the NPC count becomes large enough to justify it.
+
+Keep the number of simultaneous characters reasonable.
+
+Preload assets appropriately.
+
+Provide loading and error handling for missing assets.
+
+---
+
+# 18. TESTING REQUIREMENTS
+
+Write unit tests for:
+
+- Waiting-time calculation.
+- Queue joining.
+- Queue switching.
+- Service completion.
+- Queue advancement.
+- Score calculation.
+- Deadline failure.
+- Decision replay calculations.
+
+Test the following scenarios manually:
+
+1. Player joins an empty queue.
+2. Player joins a queue with multiple customers.
+3. NPC completes service.
+4. Queue moves forward.
+5. Player switches queues.
+6. Counter becomes unavailable.
+7. Player pauses and resumes.
+8. Timer reaches zero.
+9. All objectives are completed.
+10. Player restarts a failed level.
+11. Player completes a level.
+12. Results persist after refreshing the browser.
+
+No fake interactions.
+
+No non-functional buttons.
+
+No placeholder screens presented as completed features.
+
+---
+
+# 19. DEVELOPMENT EXECUTION PLAN
+
+Work in phases.
+
+Do not attempt to create everything in one untested pass.
+
+PHASE 1 — PROJECT FOUNDATION
+
+- Inspect the existing working directory.
+- Check Node.js and package manager versions.
+- Initialize Vite, React and TypeScript.
+- Install dependencies.
+- Configure Tailwind.
+- Establish project architecture.
+- Configure linting and testing.
+- Confirm the project starts.
+
+PHASE 2 — VISUAL FOUNDATION
+
+- Establish design tokens.
+- Load typography.
+- Build logo and menu.
+- Create the isometric coordinate system.
+- Create the first office environment.
+- Build counters and queue positions.
+
+PHASE 3 — GAME WORLD
+
+- Implement player character.
+- Implement NPC entities.
+- Implement character movement.
+- Implement queue formations.
+- Implement counter interactions.
+- Add idle and walking animations.
+
+PHASE 4 — SIMULATION
+
+- Implement queue engine.
+- Implement service engine.
+- Implement waiting-time estimates.
+- Implement player queue selection.
+- Implement queue switching.
+- Implement events and countdown.
+- Test simulation correctness.
+
+PHASE 5 — GAMEPLAY
+
+- Build first level.
+- Implement objectives.
+- Add patience.
+- Add scoring.
+- Add win and failure conditions.
+- Build remaining two levels.
+
+PHASE 6 — SIGNATURE FEATURES
+
+- Implement decision logging.
+- Implement decision replay.
+- Implement alternative strategy calculations.
+- Build results screen.
+
+PHASE 7 — POLISH
+
+- Add sound.
+- Improve transitions.
+- Improve character animations.
+- Refine the environment.
+- Polish the HUD.
+- Add responsive handling.
+- Add accessibility.
+
+PHASE 8 — QUALITY ASSURANCE
+
+- Run unit tests.
+- Run production build.
+- Fix all TypeScript errors.
+- Fix runtime errors.
+- Test complete gameplay.
+- Test browser refresh and persistence.
+- Test deployment.
+
+PHASE 9 — DEPLOYMENT
+
+- Prepare production configuration.
+- Build using Vite.
+- Deploy to Vercel.
+- Verify the live game.
+- Verify all assets.
+- Verify that every level can be played.
+- Provide the public game URL.
+
+---
+
+# 20. STRICT DEVELOPMENT RULES
+
+These requirements are non-negotiable.
+
+1. Build a real game, not a static mockup.
+2. Do not replace the isometric environment with a conventional dashboard.
+3. Do not use emojis as game characters.
+4. Do not use random stock photos for the game world.
+5. Do not create buttons that do nothing.
+6. Do not fake queue calculations.
+7. Do not hardcode results that should be calculated from simulation data.
+8. Do not use random numbers for waiting-time estimates.
+9. Do not make the game unfair through unannounced events.
+10. Do not sacrifice functionality for visual effects.
+11. Do not leave broken imports or missing assets.
+12. Do not create unnecessary backend complexity.
+13. Do not claim that tests passed unless they actually passed.
+14. Do not claim deployment succeeded unless the live URL has been verified.
+15. Do not stop after creating the main menu.
+
+If a feature is too ambitious for the first implementation, simplify its implementation while preserving its gameplay purpose.
+
+Always prioritize a complete playable experience over an unfinished collection of advanced features.
+
+---
+
+# 21. FINAL HACKATHON DELIVERABLE
+
+The completed submission must include:
+
+1. A working public browser game.
+2. Three playable levels.
+3. A functioning queue simulation.
+4. Interactive isometric environment.
+5. Player and NPC movement.
+6. Live waiting-time estimates.
+7. Queue switching.
+8. Unexpected events.
+9. Scoring and progression.
+10. Decision Replay.
+11. Sound and settings.
+12. Responsive UI.
+13. Clean source code.
+14. README with setup and deployment instructions.
+
+The README should explain:
+
+- The real-world problem.
+- Our proposed solution.
+- How the game works.
+- Technology stack.
+- Game mechanics.
+- How to run locally.
+- How to build.
+- How to deploy.
+
+---
+
+# 22. CREATIVE DIRECTION AND FINAL EXPECTATION
+
+I want this game to have the visual quality and attention to detail of a thoughtfully designed indie game.
+
+The first 10 seconds should immediately establish the identity of QUEUE THEORY.
+
+The first 30 seconds should make the player understand the problem.
+
+The first minute should demonstrate the central gameplay loop.
+
+The final results should make the player understand why their decisions mattered.
+
+Judges should be able to play the game without requiring a long explanation.
+
+The game must communicate its real-world problem through gameplay rather than relying entirely on written descriptions.
+
+The visual world, UI, sound, animations, and mechanics must feel like parts of one cohesive product.
+
+## YOUR FIRST ACTION
+
+Before writing implementation code:
+
+1. Inspect the existing project directory.
+2. Identify whether any files or existing work need to be preserved.
+3. Check the available runtime and package manager.
+4. Present a concise implementation plan.
+5. Start Phase 1 immediately.
+6. Build and test each phase before moving to the next.
+7. Keep the application runnable throughout development.
+
+Do not merely respond with a plan or a description of what you would build.
+
+Actually build the project.
+
+When finished, provide:
+- Summary of completed functionality.
+- Exact commands to run locally.
+- Test results.
+- Production build status.
+- Deployment URL, if successfully deployed.
+- Any known limitations.
+
+**FINAL PRODUCT STANDARD:**
+
+QUEUE THEORY must feel like a real, complete, original, polished indie game that turns an everyday problem into a meaningful interactive experience.
+
+Build it with the intention of making it memorable to the judges.

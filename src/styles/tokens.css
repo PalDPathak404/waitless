@@ -1,0 +1,17 @@
+:root {
+  --qt-midnight: #171c24;
+  --qt-deep-slate: #242c36;
+  --qt-slate-elevated: #2d3744;
+  --qt-slate-border: rgba(241, 238, 229, 0.12);
+  --qt-warm-paper: #f1eee5;
+  --qt-paper-muted: #c8c4b8;
+  --qt-muted-grey: #8c929b;
+  --qt-signal-lime: #c8e66b;
+  --qt-warning-amber: #e8a84a;
+  --qt-alert-coral: #df725d;
+  --qt-cool-blue: #779ebb;
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Queue Theory",
+  "description": "The Last in Line. An isometric 2.5D queue-strategy simulation game set in a bustling Indian college administrative office.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
