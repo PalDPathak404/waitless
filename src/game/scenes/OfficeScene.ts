@@ -75,6 +75,7 @@ export class OfficeScene extends Phaser.Scene {
   private selectedCounterId: CounterId | null = 'A';
   private hoveredCounterId: CounterId | null = null;
   private reducedMotion = false;
+  private isReady = false;
   private unsubSim: (() => void) | null = null;
   private snapshotAccum = 0;
   private floatTexts: Phaser.GameObjects.Text[] = [];
@@ -125,10 +126,13 @@ export class OfficeScene extends Phaser.Scene {
     this.fitCamera();
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.isReady = false;
       this.unsubSim?.();
       this.scale.off('resize', this.fitCamera, this);
       this.playerWalkTween?.stop();
     });
+
+    this.isReady = true;
 
     // Initial snapshot push
     this.callbacks.onSnapshot?.(this.sim.getSnapshot());
@@ -136,6 +140,7 @@ export class OfficeScene extends Phaser.Scene {
 
   setSelectedCounter(id: CounterId | null): void {
     this.selectedCounterId = id;
+    if (!this.isReady || !this.sim) return;
     this.refreshCounterVisuals(this.sim.getSnapshot());
   }
 
